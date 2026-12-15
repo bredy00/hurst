@@ -240,7 +240,7 @@ def test_pipeline_clock():
     planted = 0.2
     flat = lambda k, tau, H: 0.16 + 1.0 * k * k                  # flat ATM forward variance on the planted clock
     # the fake chain must be listed from the day the test runs: recordings carry the real UTC
-    # instant, and on fake_ib's default listing day (2026-09-15) the dailies ran out on
+    # instant, and on fake_ib's old fixed listing day (2026-09-15) the dailies ran out on
     # 2026-10-06, leaving under four expiries in the 15-day window and omega unidentified
     today = vc.new_york_date(datetime.datetime.now(datetime.timezone.utc))
     with tempfile.TemporaryDirectory() as d, offline():
