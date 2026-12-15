@@ -53,7 +53,11 @@ class _Bar:
 def make_fake(app_class, spot=650.0, rate=0.04, carry=0.012, delayed=False, H=0.1,
               today=None, bars_fn=None, iv_fn=None, variance_clock=None):
     import datetime
-    base_today = today or datetime.date(2026, 9, 15)
+    # list the chain from the day the code runs: quotes are priced and recorded on the real UTC
+    # clock, and a chain listed on a fixed day loses its short end as that day recedes (the
+    # 2026-09-15 default left one expiry inside 30 days from 2026-12-12, one skew anchor, and
+    # test_pipeline_synthetic red with no code change; test_pipeline_clock hit the same in October)
+    base_today = today or vc.new_york_date(datetime.datetime.now(datetime.timezone.utc))
 
     class FakeIB(app_class):
         def __init__(self):
